@@ -146,122 +146,121 @@ def evaluate_model(name, model, X_test, y_test, le):
     return {'name': name, 'accuracy': acc, 'precision': prec, 
             'recall': rec, 'f1': f1, 'predictions': y_pred}
 
-# # ============================================================
-# # MODEL 1: K-Nearest Neighbors
-# # ============================================================
-# # You already know KNN from your course!
-# # For each new data point, it looks at the K closest 
-# # training examples and votes on the label
-# # We use a sample for KNN because it's slow on 2M rows
-# print("\n" + "="*50)
-# print("Training Model 1: KNN")
-# print("="*50)
+# ============================================================
+# MODEL 1: K-Nearest Neighbors
+# ============================================================
+# You already know KNN from your course!
+# For each new data point, it looks at the K closest 
+# training examples and votes on the label
+# We use a sample for KNN because it's slow on 2M rows
+print("\n" + "="*50)
+print("Training Model 1: KNN")
+print("="*50)
 
-# # KNN is too slow on 2M rows so we train on a sample
-# # This is common practice for KNN in production
-# print("Sampling 100,000 rows for KNN (it's slow on full data)...")
-# sample_idx = np.random.choice(len(X_train_sm), 100000, replace=False)
-# X_train_knn = X_train_sm.iloc[sample_idx]
-# y_train_knn = y_train_sm.iloc[sample_idx]
+# KNN is too slow on 2M rows so we train on a sample
+# This is common practice for KNN in production
+print("Sampling 100,000 rows for KNN (it's slow on full data)...")
+sample_idx = np.random.choice(len(X_train_sm), 100000, replace=False)
+X_train_knn = X_train_sm.iloc[sample_idx]
+y_train_knn = y_train_sm.iloc[sample_idx]
 
-# knn = KNeighborsClassifier(
-#     n_neighbors=5,      # look at 5 nearest neighbors
-#     metric='euclidean', # distance metric
-#     n_jobs=-1           # use all CPU cores
-# )
+knn = KNeighborsClassifier(
+    n_neighbors=5,      # look at 5 nearest neighbors
+    metric='euclidean', # distance metric
+    n_jobs=-1           # use all CPU cores
+)
 
-# knn.fit(X_train_knn, y_train_knn)
-# print("✅ KNN trained!")
-# results_knn = evaluate_model("KNN", knn, X_test, y_test, le)
-# joblib.dump(knn, os.path.join(MODELS_PATH, 'knn_model.pkl'))
-# print("✅ KNN model saved!")
+knn.fit(X_train_knn, y_train_knn)
+print("✅ KNN trained!")
+results_knn = evaluate_model("KNN", knn, X_test, y_test, le)
+joblib.dump(knn, os.path.join(MODELS_PATH, 'knn_model.pkl'))
+print("✅ KNN model saved!")
 
-# # ============================================================
-# # MODEL 2: Logistic Regression
-# # ============================================================
-# # Also from your course!
-# # Finds a linear boundary to separate classes
-# # max_iter=1000 because with 15 classes it needs more iterations
-# print("\n" + "="*50)
-# print("Training Model 2: Logistic Regression")
-# print("="*50)
+# ============================================================
+# MODEL 2: Logistic Regression
+# ============================================================
+# Also from your course!
+# Finds a linear boundary to separate classes
+# max_iter=1000 because with 15 classes it needs more iterations
+print("\n" + "="*50)
+print("Training Model 2: Logistic Regression")
+print("="*50)
 
-# lr = LogisticRegression(
-#     max_iter=1000,
-#     random_state=42,
-#     n_jobs=-1,
-#     C=1.0  # regularization strength (from your Chapter 7!)
-# )
+lr = LogisticRegression(
+    max_iter=1000,
+    random_state=42,
+    n_jobs=-1,
+    C=1.0  # regularization strength (from your Chapter 7!)
+)
 
-# lr.fit(X_train_sm, y_train_sm)
-# print("✅ Logistic Regression trained!")
-# results_lr = evaluate_model("Logistic Regression", lr, X_test, y_test, le)
-# joblib.dump(lr, os.path.join(MODELS_PATH, 'lr_model.pkl'))
-# print("✅ Logistic Regression model saved!")
+lr.fit(X_train_sm, y_train_sm)
+print("✅ Logistic Regression trained!")
+results_lr = evaluate_model("Logistic Regression", lr, X_test, y_test, le)
+joblib.dump(lr, os.path.join(MODELS_PATH, 'lr_model.pkl'))
+print("✅ Logistic Regression model saved!")
 
-# # ============================================================
-# # MODEL 3: Random Forest
-# # ============================================================
-# # Random Forest builds many decision trees and combines them
-# # Each tree sees a random subset of features and data
-# # The final prediction is a vote across all trees
-# # This makes it very robust and resistant to overfitting
-# print("\n" + "="*50)
-# print("Training Model 3: Random Forest")
-# print("="*50)
+# ============================================================
+# MODEL 3: Random Forest
+# ============================================================
+# Random Forest builds many decision trees and combines them
+# Each tree sees a random subset of features and data
+# The final prediction is a vote across all trees
+# This makes it very robust and resistant to overfitting
+print("\n" + "="*50)
+print("Training Model 3: Random Forest")
+print("="*50)
 
-# rf = RandomForestClassifier(
-#     n_estimators=100,    # 100 decision trees
-#     max_depth=20,        # limit tree depth to avoid overfitting
-#     min_samples_split=10,
-#     random_state=42,
-#     n_jobs=-1,           # use all CPU cores
-#     class_weight='balanced'  # extra help for imbalanced classes
-# )
+rf = RandomForestClassifier(
+    n_estimators=100,    # 100 decision trees
+    max_depth=20,        # limit tree depth to avoid overfitting
+    min_samples_split=10,
+    random_state=42,
+    n_jobs=-1,           # use all CPU cores
+    class_weight='balanced'  # extra help for imbalanced classes
+)
 
-# rf.fit(X_train_sm, y_train_sm)
-# print("✅ Random Forest trained!")
-# results_rf = evaluate_model("Random Forest", rf, X_test, y_test, le)
-# joblib.dump(rf, os.path.join(MODELS_PATH, 'rf_model.pkl'))
-# print("✅ Random Forest model saved!")
+rf.fit(X_train_sm, y_train_sm)
+print("✅ Random Forest trained!")
+results_rf = evaluate_model("Random Forest", rf, X_test, y_test, le)
+joblib.dump(rf, os.path.join(MODELS_PATH, 'rf_model.pkl'))
+print("✅ Random Forest model saved!")
 
-# # ============================================================
-# # MODEL 4: XGBoost
-# # ============================================================
-# # XGBoost = Extreme Gradient Boosting
-# # Instead of building trees independently like Random Forest,
-# # each tree CORRECTS the mistakes of the previous one
-# # This makes it extremely powerful on tabular data
-# # It's the most used algorithm in Kaggle competitions
-# print("\n" + "="*50)
-# print("Training Model 4: XGBoost")
-# print("="*50)
+# ============================================================
+# MODEL 4: XGBoost
+# ============================================================
+# XGBoost = Extreme Gradient Boosting
+# Instead of building trees independently like Random Forest,
+# each tree CORRECTS the mistakes of the previous one
+# This makes it extremely powerful on tabular data
+# It's the most used algorithm in Kaggle competitions
+print("\n" + "="*50)
+print("Training Model 4: XGBoost")
+print("="*50)
 
-# # Get number of classes for XGBoost
-# n_classes = len(le.classes_)
+# Get number of classes for XGBoost
+n_classes = len(le.classes_)
 
-# xgb = XGBClassifier(
-#     n_estimators=200,        # 200 boosting rounds
-#     max_depth=8,             # tree depth
-#     learning_rate=0.1,       # how much each tree contributes
-#     subsample=0.8,           # use 80% of data per tree
-#     colsample_bytree=0.8,    # use 80% of features per tree
-#     use_label_encoder=False,
-#     eval_metric='mlogloss',  # multi-class log loss
-#     random_state=42,
-#     n_jobs=-1,
-#     tree_method='hist'       # faster training method
-# )
+xgb = XGBClassifier(
+    n_estimators=200,        # 200 boosting rounds
+    max_depth=8,             # tree depth
+    learning_rate=0.1,       # how much each tree contributes
+    subsample=0.8,           # use 80% of data per tree
+    colsample_bytree=0.8,    # use 80% of features per tree
+    eval_metric='mlogloss',  # multi-class log loss
+    random_state=42,
+    n_jobs=-1,
+    tree_method='hist'       # faster training method
+)
 
-# xgb.fit(
-#     X_train_sm, y_train_sm,
-#     eval_set=[(X_test, y_test)],
-#     verbose=50  # print progress every 50 rounds
-# )
-# print("✅ XGBoost trained!")
-# results_xgb = evaluate_model("XGBoost", xgb, X_test, y_test, le)
-# joblib.dump(xgb, os.path.join(MODELS_PATH, 'xgb_model.pkl'))
-# print("✅ XGBoost model saved!")
+xgb.fit(
+    X_train_sm, y_train_sm,
+    eval_set=[(X_test, y_test)],
+    verbose=50  # print progress every 50 rounds
+)
+print("✅ XGBoost trained!")
+results_xgb = evaluate_model("XGBoost", xgb, X_test, y_test, le)
+joblib.dump(xgb, os.path.join(MODELS_PATH, 'xgb_model.pkl'))
+print("✅ XGBoost model saved!")
 
 # ============================================================
 # STEP 5: Model Comparison Chart
