@@ -7,9 +7,10 @@ import numpy as np
 import matplotlib.pyplot as plt
 import seaborn as sns
 import os
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 # ── 1. Define the path to your data folder ──────────────────
-DATA_PATH = r"C:\Users\hp\Desktop\Projets\cyber-ids-project\data\MachineLearningCVE"
+DATA_PATH = os.path.join(BASE_DIR, "data", "MachineLearningCVE")
 
 # ── 2. Load all CSV files and merge them ────────────────────
 print("Loading CSV files...")
@@ -88,7 +89,7 @@ print(df.describe())
 # ============================================================
 
 # Create a folder to save plots
-PLOTS_PATH = r"C:\Users\hp\Desktop\Projets\cyber-ids-project\reports"
+PLOTS_PATH = os.path.join(BASE_DIR, "reports")
 os.makedirs(PLOTS_PATH, exist_ok=True)
 
 # ── 1. Attack Label Distribution Bar Chart ───────────────────

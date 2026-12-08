@@ -7,6 +7,7 @@ import pandas as pd
 import numpy as np
 import joblib
 import os
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 from tensorflow import keras
 import warnings
 warnings.filterwarnings('ignore')
@@ -14,7 +15,7 @@ warnings.filterwarnings('ignore')
 app = Flask(__name__)
 
 # ── Paths ─────────────────────────────────────────────────────
-BASE_PATH   = r"C:\Users\hp\Desktop\Projets\cyber-ids-project"
+BASE_PATH   = BASE_DIR
 MODELS_PATH = os.path.join(BASE_PATH, "models")
 DATA_PATH   = os.path.join(BASE_PATH, "data")
 

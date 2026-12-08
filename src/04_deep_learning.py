@@ -16,13 +16,14 @@ from tensorflow import keras
 from tensorflow.keras import layers, callbacks
 import joblib
 import os
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 import warnings
 warnings.filterwarnings('ignore')
 
 # ── Paths ─────────────────────────────────────────────────────
-DATA_PATH   = r"C:\Users\hp\Desktop\Projets\cyber-ids-project\data"
-MODELS_PATH = r"C:\Users\hp\Desktop\Projets\cyber-ids-project\models"
-PLOTS_PATH  = r"C:\Users\hp\Desktop\Projets\cyber-ids-project\reports"
+DATA_PATH   = os.path.join(BASE_DIR, "data")
+MODELS_PATH = os.path.join(BASE_DIR, "models")
+PLOTS_PATH  = os.path.join(BASE_DIR, "reports")
 
 # ── Reproducibility ───────────────────────────────────────────
 # Setting seeds means we get the same results every run

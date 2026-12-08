@@ -16,13 +16,14 @@ import pandas as pd
 import requests
 import joblib
 import os
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 import time
 from collections import defaultdict
 
 # ── Paths ─────────────────────────────────────────────────────
-DATA_PATH   = r"C:\Users\hp\Desktop\Projets\cyber-ids-project\data"
-MODELS_PATH = r"C:\Users\hp\Desktop\Projets\cyber-ids-project\models"
-PCAP_FOLDER = r"C:\Users\hp\Desktop\Projets\cyber-ids-project\captures"
+DATA_PATH   = os.path.join(BASE_DIR, "data")
+MODELS_PATH = os.path.join(BASE_DIR, "models")
+PCAP_FOLDER = os.path.join(BASE_DIR, "captures")
 
 FLASK_URL    = "http://localhost:5000/api/live"
 FLOW_TIMEOUT = 2.0   # seconds — gap larger than this = new flow

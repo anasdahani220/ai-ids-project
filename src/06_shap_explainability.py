@@ -8,13 +8,14 @@ import matplotlib.pyplot as plt
 import shap
 import joblib
 import os
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 import warnings
 warnings.filterwarnings('ignore')
 
 # ── Paths ─────────────────────────────────────────────────────
-DATA_PATH   = r"C:\Users\hp\Desktop\Projets\cyber-ids-project\data"
-MODELS_PATH = r"C:\Users\hp\Desktop\Projets\cyber-ids-project\models"
-PLOTS_PATH  = r"C:\Users\hp\Desktop\Projets\cyber-ids-project\reports"
+DATA_PATH   = os.path.join(BASE_DIR, "data")
+MODELS_PATH = os.path.join(BASE_DIR, "models")
+PLOTS_PATH  = os.path.join(BASE_DIR, "reports")
 
 # ============================================================
 # STEP 1: Load data and model

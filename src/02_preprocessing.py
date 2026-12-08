@@ -11,7 +11,7 @@ import os
 # ── Paths ────────────────────────────────────────────────────
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA_PATH = os.path.join(BASE_DIR, "data", "MachineLearningCVE")
-SAVE_PATH = r"C:\Users\hp\Desktop\Projets\cyber-ids-project\data"
+SAVE_PATH = os.path.join(BASE_DIR, "data")
 
 # ── Load data ────────────────────────────────────────────────
 print("Loading data...")
