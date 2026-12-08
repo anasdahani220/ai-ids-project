@@ -187,13 +187,15 @@ print("Training Model 2: Logistic Regression")
 print("="*50)
 
 lr = LogisticRegression(
-    max_iter=1000,
+    max_iter=300,
     random_state=42,
     n_jobs=-1,
     C=1.0  # regularization strength (from your Chapter 7!)
 )
 
-lr.fit(X_train_sm, y_train_sm)
+# Train on a 200k sample: full SMOTE data makes LR take hours
+lr_idx = np.random.choice(len(X_train_sm), min(200000, len(X_train_sm)), replace=False)
+lr.fit(X_train_sm.iloc[lr_idx], y_train_sm.iloc[lr_idx])
 print("✅ Logistic Regression trained!")
 results_lr = evaluate_model("Logistic Regression", lr, X_test, y_test, le)
 joblib.dump(lr, os.path.join(MODELS_PATH, 'lr_model.pkl'))
