@@ -161,90 +161,90 @@ def plot_history(history, name, plots_path):
     plt.show()
     print(f"  ✅ Training history plot saved")
 
-# # ============================================================
-# # MODEL 5: Dense Neural Network
-# # ============================================================
-# # This is a classic "fully connected" neural network
-# # Every neuron in each layer connects to every neuron in the next
-# #
-# # Architecture:
-# # Input(66) → Dense(256) → Dropout → Dense(128) → Dropout
-# #           → Dense(64)  → Dropout → Output(15)
-# #
-# # Dropout: randomly turns off neurons during training
-# #          forces the network to not rely on any single neuron
-# #          this prevents overfitting (Chapter 7 concept!)
-# print("\n" + "="*50)
-# print("Training Model 5: Dense Neural Network")
-# print("="*50)
+# ============================================================
+# MODEL 5: Dense Neural Network
+# ============================================================
+# This is a classic "fully connected" neural network
+# Every neuron in each layer connects to every neuron in the next
+#
+# Architecture:
+# Input(66) → Dense(256) → Dropout → Dense(128) → Dropout
+#           → Dense(64)  → Dropout → Output(15)
+#
+# Dropout: randomly turns off neurons during training
+#          forces the network to not rely on any single neuron
+#          this prevents overfitting (Chapter 7 concept!)
+print("\n" + "="*50)
+print("Training Model 5: Dense Neural Network")
+print("="*50)
 
-# def build_dense_model(n_features, n_classes):
-#     model = keras.Sequential([
-#         # Input layer
-#         layers.Input(shape=(n_features,)),
+def build_dense_model(n_features, n_classes):
+    model = keras.Sequential([
+        # Input layer
+        layers.Input(shape=(n_features,)),
 
-#         # Hidden layer 1
-#         layers.Dense(256, activation='relu'),
-#         layers.BatchNormalization(),  # normalizes activations, speeds up training
-#         layers.Dropout(0.3),          # randomly drop 30% of neurons
+        # Hidden layer 1
+        layers.Dense(256, activation='relu'),
+        layers.BatchNormalization(),  # normalizes activations, speeds up training
+        layers.Dropout(0.3),          # randomly drop 30% of neurons
 
-#         # Hidden layer 2
-#         layers.Dense(128, activation='relu'),
-#         layers.BatchNormalization(),
-#         layers.Dropout(0.3),
+        # Hidden layer 2
+        layers.Dense(128, activation='relu'),
+        layers.BatchNormalization(),
+        layers.Dropout(0.3),
 
-#         # Hidden layer 3
-#         layers.Dense(64, activation='relu'),
-#         layers.BatchNormalization(),
-#         layers.Dropout(0.2),
+        # Hidden layer 3
+        layers.Dense(64, activation='relu'),
+        layers.BatchNormalization(),
+        layers.Dropout(0.2),
 
-#         # Output layer — one neuron per class
-#         # softmax converts raw scores to probabilities that sum to 1
-#         layers.Dense(n_classes, activation='softmax')
-#     ])
+        # Output layer — one neuron per class
+        # softmax converts raw scores to probabilities that sum to 1
+        layers.Dense(n_classes, activation='softmax')
+    ])
 
-#     model.compile(
-#         optimizer=keras.optimizers.Adam(learning_rate=0.001),
-#         loss='categorical_crossentropy',
-#         metrics=['accuracy']
-#     )
-#     return model
+    model.compile(
+        optimizer=keras.optimizers.Adam(learning_rate=0.001),
+        loss='categorical_crossentropy',
+        metrics=['accuracy']
+    )
+    return model
 
-# dense_model = build_dense_model(n_features, n_classes)
-# dense_model.summary()
+dense_model = build_dense_model(n_features, n_classes)
+dense_model.summary()
 
-# # Callbacks — these monitor training and stop/adjust automatically
-# early_stop = callbacks.EarlyStopping(
-#     monitor='val_loss',   # watch validation loss
-#     patience=5,           # stop if no improvement for 5 epochs
-#     restore_best_weights=True  # use the best weights found
-# )
+# Callbacks — these monitor training and stop/adjust automatically
+early_stop = callbacks.EarlyStopping(
+    monitor='val_loss',   # watch validation loss
+    patience=5,           # stop if no improvement for 5 epochs
+    restore_best_weights=True  # use the best weights found
+)
 
-# reduce_lr = callbacks.ReduceLROnPlateau(
-#     monitor='val_loss',
-#     factor=0.5,      # halve the learning rate
-#     patience=3,      # after 3 epochs of no improvement
-#     min_lr=1e-6
-# )
+reduce_lr = callbacks.ReduceLROnPlateau(
+    monitor='val_loss',
+    factor=0.5,      # halve the learning rate
+    patience=3,      # after 3 epochs of no improvement
+    min_lr=1e-6
+)
 
-# print("\nTraining Dense Neural Network...")
-# dense_history = dense_model.fit(
-#     X_train_np, y_train_cat,
-#     epochs=30,
-#     batch_size=1024,
-#     validation_split=0.1,   # use 10% of training data for validation
-#     callbacks=[early_stop, reduce_lr],
-#     verbose=1
-# )
+print("\nTraining Dense Neural Network...")
+dense_history = dense_model.fit(
+    X_train_np, y_train_cat,
+    epochs=30,
+    batch_size=1024,
+    validation_split=0.1,   # use 10% of training data for validation
+    callbacks=[early_stop, reduce_lr],
+    verbose=1
+)
 
-# print("✅ Dense Neural Network trained!")
-# results_dense = evaluate_dl_model(
-#     "Dense Neural Network",
-#     dense_model, X_test_np, y_test_cat, y_test_np, le, PLOTS_PATH
-# )
-# plot_history(dense_history, "Dense Neural Network", PLOTS_PATH)
-# dense_model.save(os.path.join(MODELS_PATH, 'dense_model.keras'))
-# print("✅ Dense model saved!")
+print("✅ Dense Neural Network trained!")
+results_dense = evaluate_dl_model(
+    "Dense Neural Network",
+    dense_model, X_test_np, y_test_cat, y_test_np, le, PLOTS_PATH
+)
+plot_history(dense_history, "Dense Neural Network", PLOTS_PATH)
+dense_model.save(os.path.join(MODELS_PATH, 'dense_model.keras'))
+print("✅ Dense model saved!")
 
 # ============================================================
 # MODEL 6: 1D Convolutional Neural Network (1D-CNN)
@@ -261,6 +261,11 @@ def plot_history(history, name, plots_path):
 #
 # Architecture:
 # Input(66,1) → Conv1D → Conv1D → GlobalMaxPool → Dense → Output
+
+# Skip CNN if it was already trained (it takes hours)
+if os.path.exists(os.path.join(MODELS_PATH, 'cnn_model.keras')):
+    print("\n1D-CNN already trained (models/cnn_model.keras) — skipping.")
+    raise SystemExit(0)
 
 print("\n" + "="*50)
 print("Training Model 6: 1D-CNN")
